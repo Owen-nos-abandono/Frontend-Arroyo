@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema Restaurante</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/Arroyo Seco - Frontend/Administrador/reportes/reportes.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="#" alt="Logo Restaurante" class="logo-image">
+            </div>
+            <nav class="navbar">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-home/admin-home.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-mi-personal/admin-mi-personal.html" class="nav-link"><i class="fas fa-users"></i> Personal</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-menus/admin-menus.html" class="nav-link"><i class="fas fa-utensils"></i> Menús</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-resservaciones/admin-reservaciones.html" class="nav-link"><i class="fas fa-calendar-check"></i> Reservaciones</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/reportes/reportes.html" class="nav-link active"><i class="fas fa-chart-bar"></i> Reportes</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/incio sesion/index.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="reportes-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-chart-bar"></i>
+                    Reportes y Estadísticas
+                </h1>
+                <div class="header-actions">
+                    <select class="filter-select" id="filterPeriodo">
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes" selected>Este Mes</option>
+                        <option value="trimestre">Este Trimestre</option>
+                        <option value="anio">Este Año</option>
+                        <option value="personalizado">Personalizado</option>
+                    </select>
+                    <div class="date-range" id="dateRange" style="display: none;">
+                        <input type="date" class="filter-select" id="fechaInicio">
+                        <span>a</span>
+                        <input type="date" class="filter-select" id="fechaFin">
+                    </div>
+                    <select class="filter-select" id="filterRestaurante">
+                        <option value="all">Todos los Restaurantes</option>
+                        <option value="1">Sucursal Centro</option>
+                        <option value="2">Sucursal Norte</option>
+                        <option value="3">Sucursal Sur</option>
+                    </select>
+                    <button class="btn-export">
+                        <i class="fas fa-file-export"></i>
+                        Exportar PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros Rápidos -->
+            <div class="quick-filters">
+                <button class="quick-filter active" data-filter="general">
+                    <i class="fas fa-chart-line"></i>
+                    General
+                </button>
+                <button class="quick-filter" data-filter="ventas">
+                    <i class="fas fa-dollar-sign"></i>
+                    Ventas
+                </button>
+                <button class="quick-filter" data-filter="reservaciones">
+                    <i class="fas fa-calendar-check"></i>
+                    Reservaciones
+                </button>
+                <button class="quick-filter" data-filter="menu">
+                    <i class="fas fa-utensils"></i>
+                    Menús
+                </button>
+                <button class="quick-filter" data-filter="clientes">
+                    <i class="fas fa-users"></i>
+                    Clientes
+                </button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <h3>Ingresos Totales</h3>
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="kpi-value">$45,680.00</div>
+                    <div class="kpi-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        12.5% vs mes anterior
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <h3>Reservaciones</h3>
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="kpi-value">324</div>
+                    <div class="kpi-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        8.2% vs mes anterior
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <h3>Menús Vendidos</h3>
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="kpi-value">1,248</div>
+                    <div class="kpi-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        15.3% vs mes anterior
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <h3>Clientes Nuevos</h3>
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="kpi-value">89</div>
+                    <div class="kpi-trend negative">
+                        <i class="fas fa-arrow-down"></i>
+                        3.1% vs mes anterior
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos y Métricas -->
+            <div class="charts-grid">
+                <!-- Gráfico de Ventas -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Ventas por Día</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action active" data-chart="ventas-dia">Diario</button>
+                            <button class="chart-action" data-chart="ventas-semana">Semanal</button>
+                            <button class="chart-action" data-chart="ventas-mes">Mensual</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ventasChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Menús Populares -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Menús Más Populares</h3>
+                        <select class="chart-filter">
+                            <option value="cantidad">Por Cantidad</option>
+                            <option value="ingresos">Por Ingresos</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="menusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Métricas de Reservaciones -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Reservaciones por Estado</h3>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-value">248</div>
+                            <div class="metric-label">Confirmadas</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar" style="width: 76%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">56</div>
+                            <div class="metric-label">Pendientes</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar" style="width: 17%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value">20</div>
+                            <div class="metric-label">Canceladas</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar canceladas" style="width: 7%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horarios Pico -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Horarios Pico de Reservaciones</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="horariosChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablas de Detalle -->
+            <div class="tables-grid">
+                <!-- Top Clientes -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Top 10 Clientes</h3>
+                        <button class="btn-view-all">Ver Todos</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Reservaciones</th>
+                                    <th>Total Gastado</th>
+                                    <th>Última Visita</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="client-info">
+                                            <div class="client-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div class="client-details">
+                                                <h4>María González</h4>
+                                                <span>maria.gonzalez@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>24</td>
+                                    <td>$2,845.00</td>
+                                    <td>15 Nov 2024</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="client-info">
+                                            <div class="client-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div class="client-details">
+                                                <h4>Carlos Rodríguez</h4>
+                                                <span>carlos.rodriguez@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>18</td>
+                                    <td>$2,120.50</td>
+                                    <td>12 Nov 2024</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="client-info">
+                                            <div class="client-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div class="client-details">
+                                                <h4>Ana Martínez</h4>
+                                                <span>ana.martinez@email.com</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>15</td>
+                                    <td>$1,845.75</td>
+                                    <td>10 Nov 2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reporte de Sucursales -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Desempeño por Sucursal</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sucursal</th>
+                                    <th>Ventas</th>
+                                    <th>Reservaciones</th>
+                                    <th>Ocupación</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sucursal Centro</td>
+                                    <td>$18,240.00</td>
+                                    <td>142</td>
+                                    <td>
+                                        <div class="ocupacion-bar">
+                                            <div class="ocupacion-fill" style="width: 85%"></div>
+                                            <span>85%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <span>4.5</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sucursal Norte</td>
+                                    <td>$15,890.00</td>
+                                    <td>118</td>
+                                    <td>
+                                        <div class="ocupacion-bar">
+                                            <div class="ocupacion-fill" style="width: 72%"></div>
+                                            <span>72%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <span>4.0</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sucursal Sur</td>
+                                    <td>$11,550.00</td>
+                                    <td>64</td>
+                                    <td>
+                                        <div class="ocupacion-bar">
+                                            <div class="ocupacion-fill" style="width: 58%"></div>
+                                            <span>58%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <i class="far fa-star"></i>
+                                            <span>3.5</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen Ejecutivo -->
+            <div class="executive-summary">
+                <div class="summary-header">
+                    <h3>Resumen Ejecutivo</h3>
+                    <span class="summary-period">Noviembre 2024</span>
+                </div>
+                <div class="summary-content">
+                    <div class="summary-item">
+                        <h4>📈 Tendencias Positivas</h4>
+                        <ul>
+                            <li>Incremento del 12.5% en ingresos comparado con el mes anterior</li>
+                            <li>Aumento del 15.3% en ventas de menús premium</li>
+                            <li>Mejora del 8.2% en tasa de confirmación de reservaciones</li>
+                        </ul>
+                    </div>
+                    <div class="summary-item">
+                        <h4>⚠️ Áreas de Oportunidad</h4>
+                        <ul>
+                            <li>Disminución del 3.1% en clientes nuevos</li>
+                            <li>Baja ocupación en Sucursal Sur (58%)</li>
+                            <li>Incremento en cancelaciones de reservaciones vespertinas</li>
+                        </ul>
+                    </div>
+                    <div class="summary-item">
+                        <h4>🎯 Recomendaciones</h4>
+                        <ul>
+                            <li>Implementar campaña de captación de nuevos clientes</li>
+                            <li>Promocionar menús populares en horarios de baja demanda</li>
+                            <li>Optimizar recursos en Sucursal Sur</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Toggle del menú móvil
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Mostrar/ocultar rango de fechas personalizado
+        document.getElementById('filterPeriodo').addEventListener('change', function(e) {
+            const dateRange = document.getElementById('dateRange');
+            dateRange.style.display = e.target.value === 'personalizado' ? 'flex' : 'none';
+        });
+
+        // Filtros rápidos
+        document.querySelectorAll('.quick-filter').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.quick-filter').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Aquí iría la lógica para cambiar las vistas de reportes
+                const filter = this.dataset.filter;
+                console.log('Cambiando a vista:', filter);
+            });
+        });
+
+        // Acciones de gráficos
+        document.querySelectorAll('.chart-action').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.chart-action').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Aquí iría la lógica para cambiar la vista del gráfico
+                const chartType = this.dataset.chart;
+                console.log('Cambiando gráfico a:', chartType);
+            });
+        });
+
+        // Inicializar gráficos (simulación)
+        function initializeCharts() {
+            // Gráfico de Ventas
+            const ventasCtx = document.getElementById('ventasChart').getContext('2d');
+            new Chart(ventasCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1 Nov', '5 Nov', '10 Nov', '15 Nov', '20 Nov', '25 Nov', '30 Nov'],
+                    datasets: [{
+                        label: 'Ventas ($)',
+                        data: [1200, 1900, 1500, 2100, 1800, 2400, 2200],
+                        borderColor: '#e94813',
+                        backgroundColor: 'rgba(233, 72, 19, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de Menús Populares
+            const menusCtx = document.getElementById('menusChart').getContext('2d');
+            new Chart(menusCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Lasaña', 'Ensalada', 'Pasta', 'Pizza', 'Postres'],
+                    datasets: [{
+                        label: 'Ventas',
+                        data: [320, 280, 240, 200, 160],
+                        backgroundColor: [
+                            '#e94813',
+                            '#667eea',
+                            '#f093fb',
+                            '#4facfe',
+                            '#43e97b'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de Horarios Pico
+            const horariosCtx = document.getElementById('horariosChart').getContext('2d');
+            new Chart(horariosCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['12:00', '13:00', '14:00', '19:00', '20:00', '21:00'],
+                    datasets: [{
+                        label: 'Reservaciones',
+                        data: [45, 68, 52, 72, 85, 63],
+                        backgroundColor: '#667eea'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', initializeCharts);
+
+        // Exportar PDF
+        document.querySelector('.btn-export').addEventListener('click', function() {
+            // Aquí iría la lógica para exportar a PDF
+            alert('Generando reporte en PDF...');
+        });
+
+        // Configurar fechas por defecto
+        const today = new Date();
+        const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+        
+        document.getElementById('fechaInicio').value = firstDay.toISOString().split('T')[0];
+        document.getElementById('fechaFin').value = today.toISOString().split('T')[0];
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #f1f1f1;
+  box-shadow: 0px 4px 4px 0px rgba(182, 182, 182, 1);
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 60px;
+  width: auto;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1e1e1e;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: #000000;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #e94813;
+}
+
+.nav-link i {
+  font-size: 12px;
+}
+
+/* ========== CONFIRMACIÓN SECTION ========== */
+.confirmacion-section {
+  padding: 140px 0 80px;
+  min-height: calc(100vh - 90px);
+}
+
+.page-title {
+  color: #000000;
+  font-size: 40px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.confirmacion-card {
+  background: #f1f1f1;
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.card-header i {
+  color: #e94813;
+  font-size: 40px;
+}
+
+.card-title {
+  color: #000000;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.detalles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.detalle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.detalle-icon {
+  background: #e94813;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detalle-icon i {
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.detalle-content {
+  flex: 1;
+}
+
+.detalle-label {
+  color: #000000;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.detalle-value {
+  color: #000000;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.info-adicional {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 40px;
+  border-left: 4px solid #e94813;
+}
+
+.info-adicional i {
+  color: #e94813;
+  font-size: 24px;
+  margin-top: 2px;
+}
+
+.info-adicional p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.actions-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-cancelar,
+.btn-confirmar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-cancelar {
+  background: #ffffff;
+  color: #e94813;
+  border: 2px solid #e94813;
+}
+
+.btn-cancelar:hover {
+  background: #e94813;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(233, 72, 19, 0.3);
+}
+
+.btn-confirmar {
+  background: #e94813;
+  color: #ffffff;
+}
+
+.btn-confirmar:hover {
+  background: #d13d0f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(233, 72, 19, 0.4);
+}
+
+.btn-cancelar i,
+.btn-confirmar i {
+  font-size: 18px;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .logo-image {
+    height: 50px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 90px;
+    right: -100%;
+    width: 250px;
+    height: calc(100vh - 90px);
+    background: #f1f1f1;
+    flex-direction: column;
+    padding: 30px 20px;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    gap: 20px;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .confirmacion-section {
+    padding: 120px 0 60px;
+  }
+
+  .page-title {
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+
+  .confirmacion-card {
+    padding: 40px 30px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    margin-bottom: 35px;
+  }
+
+  .card-header i {
+    font-size: 36px;
+  }
+
+  .card-title {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .detalles-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .detalle-label {
+    font-size: 28px;
+  }
+
+  .detalle-value {
+    font-size: 18px;
+  }
+
+  .actions-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn-cancelar,
+  .btn-confirmar {
+    width: 100%;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .header {
+    padding: 10px 0;
+  }
+
+  .logo-image {
+    height: 45px;
+  }
+
+  .confirmacion-section {
+    padding: 110px 0 50px;
+  }
+
+  .page-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+
+  .confirmacion-card {
+    padding: 30px 20px;
+  }
+
+  .card-header i {
+    font-size: 32px;
+  }
+
+  .card-title {
+    font-size: 28px;
+  }
+
+  .detalles-grid {
+    gap: 25px;
+  }
+
+  .detalle-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .detalle-icon i {
+    font-size: 20px;
+  }
+
+  .detalle-label {
+    font-size: 24px;
+  }
+
+  .detalle-value {
+    font-size: 16px;
+  }
+
+  .info-adicional {
+    padding: 15px;
+  }
+
+  .info-adicional i {
+    font-size: 20px;
+  }
+
+  .info-adicional p {
+    font-size: 14px;
+  }
+
+  .btn-cancelar,
+  .btn-confirmar {
+    padding: 13px 30px;
+    font-size: 15px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+  .page-title {
+    font-size: 28px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .detalle-label {
+    font-size: 22px;
+  }
+
+  .detalle-value {
+    font-size: 15px;
+  }
+
+  .confirmacion-card {
+    padding: 25px 15px;
+  }
+
+  .detalle-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .detalle-icon i {
+    font-size: 18px;
+  }
+}
+
+/* Landscape móviles */
+@media (max-height: 600px) and (orientation: landscape) {
+  .confirmacion-section {
+    padding: 100px 0 40px;
+  }
+
+  .page-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+
+  .confirmacion-card {
+    padding: 30px;
+  }
+
+  .card-header {
+    margin-bottom: 25px;
+  }
+
+  .card-title {
+    font-size: 28px;
+  }
+
+  .detalles-grid {
+    gap: 25px;
+    margin-bottom: 25px;
+  }
+
+  .detalle-label {
+    font-size: 24px;
+  }
+}

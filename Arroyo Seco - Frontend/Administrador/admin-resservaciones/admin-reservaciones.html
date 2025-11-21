@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Reservaciones - Sistema Restaurante</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/Arroyo Seco - Frontend/Administrador/admin-resservaciones/admin-reservaciones.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="/Arroyo Seco - Frontend/img/logo-arroyo-seco.jpg" alt="Logo Restaurante" class="logo-image">
+            </div>
+            <nav class="navbar">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-home/admin-home.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-mi-personal/admin-mi-personal.html" class="nav-link"><i class="fas fa-users"></i> Personal</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-menus/admin-menus.html" class="nav-link"><i class="fas fa-utensils"></i> Menús</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/Administrador/admin-resservaciones/admin-reservaciones.html" class="nav-link active"><i class="fas fa-calendar-check"></i> Reservaciones</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> Reportes</a></li>
+                    <li><a href="/Arroyo Seco - Frontend/incio sesion/index.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="reservaciones-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-calendar-check"></i>
+                    Gestión de Reservaciones
+                </h1>
+                <div class="header-actions">
+                    <select class="filter-select" id="filterStatus">
+                        <option value="all">Todas las reservaciones</option>
+                        <option value="hoy">Reservaciones de hoy</option>
+                        <option value="confirmadas">Confirmadas</option>
+                        <option value="pendientes">Pendientes</option>
+                        <option value="activas">Activas</option>
+                        <option value="inactivas">Inactivas</option>
+                    </select>
+                    <input type="date" class="filter-select" id="filterDate">
+                    <button class="btn-add" id="btnAddReserva">
+                        <i class="fas fa-plus"></i>
+                        Nueva Reservación
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>156</h3>
+                        <p>Total Reservaciones</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon hoy">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>Reservaciones Hoy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon confirmadas">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>128</h3>
+                        <p>Confirmadas</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pendientes">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>28</h3>
+                        <p>Pendientes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar reservaciones por nombre, email o teléfono...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Fecha y Hora</th>
+                            <th>Personas</th>
+                            <th>Restaurante</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="client-details">
+                                        <h4>María González</h4>
+                                        <span class="client-id">#RES-001</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>maria.gonzalez@email.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 234 567 8900</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="datetime-info">
+                                    <div class="date">15 Nov 2024</div>
+                                    <div class="time">19:30 PM</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="people-count">
+                                    <i class="fas fa-users"></i>
+                                    <span>4 personas</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="restaurant-badge">Sucursal Centro</span>
+                            </td>
+                            <td>
+                                <div class="status-container">
+                                    <span class="status-badge confirmada"><i class="fas fa-check-circle"></i> Confirmada</span>
+                                    <span class="status-badge activa"><i class="fas fa-circle"></i> Activa</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-confirm" title="Confirmar"><i class="fas fa-check"></i></button>
+                                    <button class="btn-icon btn-cancel" title="Cancelar"><i class="fas fa-times"></i></button>
+                                    <button class="btn-icon btn-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="client-details">
+                                        <h4>Carlos Rodríguez</h4>
+                                        <span class="client-id">#RES-002</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>carlos.rodriguez@email.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 234 567 8901</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="datetime-info">
+                                    <div class="date">16 Nov 2024</div>
+                                    <div class="time">20:00 PM</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="people-count">
+                                    <i class="fas fa-users"></i>
+                                    <span>2 personas</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="restaurant-badge">Sucursal Norte</span>
+                            </td>
+                            <td>
+                                <div class="status-container">
+                                    <span class="status-badge pendiente"><i class="fas fa-clock"></i> Pendiente</span>
+                                    <span class="status-badge activa"><i class="fas fa-circle"></i> Activa</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-confirm" title="Confirmar"><i class="fas fa-check"></i></button>
+                                    <button class="btn-icon btn-cancel" title="Cancelar"><i class="fas fa-times"></i></button>
+                                    <button class="btn-icon btn-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="client-details">
+                                        <h4>Ana Martínez</h4>
+                                        <span class="client-id">#RES-003</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>ana.martinez@email.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 234 567 8902</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="datetime-info">
+                                    <div class="date">14 Nov 2024</div>
+                                    <div class="time">13:00 PM</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="people-count">
+                                    <i class="fas fa-users"></i>
+                                    <span>6 personas</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="restaurant-badge">Sucursal Sur</span>
+                            </td>
+                            <td>
+                                <div class="status-container">
+                                    <span class="status-badge confirmada"><i class="fas fa-check-circle"></i> Confirmada</span>
+                                    <span class="status-badge inactiva"><i class="fas fa-circle"></i> Inactiva</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-confirm" title="Confirmar"><i class="fas fa-check"></i></button>
+                                    <button class="btn-icon btn-cancel" title="Cancelar"><i class="fas fa-times"></i></button>
+                                    <button class="btn-icon btn-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="client-info">
+                                    <div class="client-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="client-details">
+                                        <h4>Javier López</h4>
+                                        <span class="client-id">#RES-004</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-info">
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>javier.lopez@email.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <span>+1 234 567 8903</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="datetime-info">
+                                    <div class="date">17 Nov 2024</div>
+                                    <div class="time">21:00 PM</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="people-count">
+                                    <i class="fas fa-users"></i>
+                                    <span>8 personas</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="restaurant-badge">Sucursal Centro</span>
+                            </td>
+                            <td>
+                                <div class="status-container">
+                                    <span class="status-badge pendiente"><i class="fas fa-clock"></i> Pendiente</span>
+                                    <span class="status-badge activa"><i class="fas fa-circle"></i> Activa</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit" title="Editar"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-confirm" title="Confirmar"><i class="fas fa-check"></i></button>
+                                    <button class="btn-icon btn-cancel" title="Cancelar"><i class="fas fa-times"></i></button>
+                                    <button class="btn-icon btn-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para agregar/editar reservación -->
+    <div class="modal" id="reservaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span id="modalTitle">Nueva Reservación</span>
+                </h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="reservaForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clienteNombre"><i class="fas fa-user"></i> Nombre del Cliente</label>
+                            <input type="text" id="clienteNombre" placeholder="Ingrese el nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clienteEmail"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="clienteEmail" placeholder="cliente@ejemplo.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clienteTelefono"><i class="fas fa-phone"></i> Teléfono</label>
+                            <input type="tel" id="clienteTelefono" placeholder="+1 234 567 8900" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="numeroPersonas"><i class="fas fa-users"></i> Número de Personas</label>
+                            <input type="number" id="numeroPersonas" min="1" max="20" value="2" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fechaReserva"><i class="fas fa-calendar"></i> Fecha de Reserva</label>
+                            <input type="date" id="fechaReserva" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="horaReserva"><i class="fas fa-clock"></i> Hora de Reserva</label>
+                            <input type="time" id="horaReserva" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="restauranteId"><i class="fas fa-store"></i> Restaurante</label>
+                        <select id="restauranteId" required>
+                            <option value="">Seleccionar restaurante</option>
+                            <option value="1">Sucursal Centro</option>
+                            <option value="2">Sucursal Norte</option>
+                            <option value="3">Sucursal Sur</option>
+                            <option value="4">Sucursal Este</option>
+                            <option value="5">Sucursal Oeste</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="reservaConfirmada">
+                                <label for="reservaConfirmada">Reservación Confirmada</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="reservaActiva" checked>
+                                <label for="reservaActiva">Reservación Activa</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btnCancel">Cancelar</button>
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i>
+                            Guardar Reservación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle del menú móvil
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Funcionalidad del modal
+        const modal = document.getElementById('reservaModal');
+        const btnAddReserva = document.getElementById('btnAddReserva');
+        const btnCancel = document.getElementById('btnCancel');
+        const modalClose = document.getElementById('modalClose');
+        const reservaForm = document.getElementById('reservaForm');
+
+        // Abrir modal para agregar reservación
+        btnAddReserva.addEventListener('click', function() {
+            document.getElementById('modalTitle').textContent = 'Nueva Reservación';
+            // Establecer fecha mínima como hoy
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fechaReserva').min = today;
+            modal.classList.add('active');
+        });
+
+        // Cerrar modal
+        function closeModal() {
+            modal.classList.remove('active');
+            reservaForm.reset();
+            document.getElementById('reservaActiva').checked = true;
+        }
+
+        btnCancel.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Enviar formulario
+        reservaForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Aquí iría la lógica para guardar la reservación
+            alert('Reservación guardada correctamente');
+            closeModal();
+        });
+
+        // Funcionalidad de botones de acción
+        document.querySelectorAll('.btn-edit').forEach(button => {
+            button.addEventListener('click', function() {
+                document.getElementById('modalTitle').textContent = 'Editar Reservación';
+                modal.classList.add('active');
+                // Aquí iría la lógica para cargar los datos de la reservación
+            });
+        });
+
+        document.querySelectorAll('.btn-confirm').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('¿Confirmar esta reservación?')) {
+                    // Aquí iría la lógica para confirmar la reservación
+                    alert('Reservación confirmada');
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-cancel').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('¿Cancelar esta reservación?')) {
+                    // Aquí iría la lógica para cancelar la reservación
+                    alert('Reservación cancelada');
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-delete').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas eliminar esta reservación?')) {
+                    // Aquí iría la lógica para eliminar la reservación
+                    alert('Reservación eliminada correctamente');
+                }
+            });
+        });
+
+        // Funcionalidad de búsqueda
+        document.querySelector('.search-bar input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const clienteNombre = row.querySelector('.client-details h4').textContent.toLowerCase();
+                const clienteEmail = row.querySelector('.contact-item:nth-child(1) span').textContent.toLowerCase();
+                const clienteTelefono = row.querySelector('.contact-item:nth-child(2) span').textContent.toLowerCase();
+                
+                if (clienteNombre.includes(searchTerm) || clienteEmail.includes(searchTerm) || clienteTelefono.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Funcionalidad de filtro por estado
+        document.getElementById('filterStatus').addEventListener('change', function(e) {
+            const filterValue = e.target.value;
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const confirmada = row.querySelector('.status-badge.confirmada');
+                const pendiente = row.querySelector('.status-badge.pendiente');
+                const activa = row.querySelector('.status-badge.activa');
+                const inactiva = row.querySelector('.status-badge.inactiva');
+                const fechaElement = row.querySelector('.date').textContent;
+                const hoy = new Date().toLocaleDateString('es-ES', { 
+                    day: 'numeric', 
+                    month: 'short', 
+                    year: 'numeric' 
+                });
+                
+                switch(filterValue) {
+                    case 'all':
+                        row.style.display = '';
+                        break;
+                    case 'hoy':
+                        row.style.display = fechaElement === hoy ? '' : 'none';
+                        break;
+                    case 'confirmadas':
+                        row.style.display = confirmada ? '' : 'none';
+                        break;
+                    case 'pendientes':
+                        row.style.display = pendiente ? '' : 'none';
+                        break;
+                    case 'activas':
+                        row.style.display = activa ? '' : 'none';
+                        break;
+                    case 'inactivas':
+                        row.style.display = inactiva ? '' : 'none';
+                        break;
+                }
+            });
+        });
+
+        // Funcionalidad de filtro por fecha
+        document.getElementById('filterDate').addEventListener('change', function(e) {
+            const selectedDate = e.target.value;
+            if (!selectedDate) return;
+            
+            const rows = document.querySelectorAll('tbody tr');
+            const filterDate = new Date(selectedDate).toLocaleDateString('es-ES', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+            
+            rows.forEach(row => {
+                const fechaElement = row.querySelector('.date').textContent;
+                row.style.display = fechaElement === filterDate ? '' : 'none';
+            });
+        });
+
+        // Inicializar fecha de filtro con hoy
+        document.getElementById('filterDate').value = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administrador - Arroyo Seco</title>
+  <link rel="stylesheet" href="/Arroyo Seco - Frontend/Administrador/admin-home/admin-home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="admin-home-page">
+    <!-- Background -->
+    <div class="background-wrapper">
+      <img class="background-image" src="/img/Mision-Conca_07.jpg" alt="Fondo" />
+      <div class="background-overlay"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/img/logo-arroyo-seco.jpg" alt="Logo" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="admin-home.html" class="nav-link active">Inicio</a></li>
+            <li><a href="admin-mis-restaurantes.html" class="nav-link">Mis Restaurantes</a></li>
+            <li><a href="admin-mi-personal.html" class="nav-link">Mi Personal</a></li>
+            <li><a href="login.html" class="nav-link logout">
+              <i class="fas fa-sign-out-alt"></i>
+              Cerrar sesión
+            </a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="admin-dashboard">
+      <div class="container">
+        <div class="welcome-section">
+          <h1 class="welcome-title">
+            <i class="fas fa-user-tie"></i>
+            Bienvenido, Administrador
+          </h1>
+          <p class="welcome-subtitle">Panel de control - Gestiona tus restaurantes y personal</p>
+        </div>
+
+        <!-- Quick Access Cards -->
+        <div class="dashboard-cards">
+          <a href="admin-mis-restaurantes.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <h2 class="card-title">Mis Restaurantes</h2>
+            <p class="card-description">Gestiona la información y menús de tus restaurantes</p>
+            <div class="card-stats">
+              <span class="stat-number">5</span>
+              <span class="stat-label">Restaurantes</span>
+            </div>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <a href="admin-mi-personal.html" class="dashboard-card">
+            <div class="card-icon personal-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h2 class="card-title">Mi Personal</h2>
+            <p class="card-description">Administra empleados y sus asignaciones</p>
+            <div class="card-stats">
+              <span class="stat-number">32</span>
+              <span class="stat-label">Empleados</span>
+            </div>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+        </div>
+
+        <!-- Statistics Overview -->
+        <div class="stats-overview">
+          <h2 class="section-subtitle">
+            <i class="fas fa-chart-line"></i>
+            Resumen General
+          </h2>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-value">124</div>
+                <div class="stat-label">Platillos en Menú</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon active-icon">
+                <i class="fas fa-store-alt"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Restaurantes Activos</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon personal-icon">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-value">32</div>
+                <div class="stat-label">Personal Activo</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon special-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-value">89</div>
+                <div class="stat-label">Reservas Hoy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+          <h2 class="section-subtitle">
+            <i class="fas fa-history"></i>
+            Actividad Reciente
+          </h2>
+          
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon add">
+                <i class="fas fa-plus"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Nuevo platillo agregado</div>
+                <div class="activity-description">Enchiladas Queretanas - Restaurante Arroyo Seco</div>
+                <div class="activity-time">Hace 2 horas</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon edit">
+                <i class="fas fa-edit"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Menú actualizado</div>
+                <div class="activity-description">La Cocina de la Abuela - 3 platillos modificados</div>
+                <div class="activity-time">Hace 5 horas</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon user">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Nuevo empleado registrado</div>
+                <div class="activity-description">Carlos Martínez - Mesero en Tradición Mexicana</div>
+                <div class="activity-time">Hace 1 día</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon delete">
+                <i class="fas fa-trash"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Platillo eliminado</div>
+                <div class="activity-description">Pozole Rojo - El Sabor Queretano</div>
+                <div class="activity-time">Hace 2 días</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        if (!this.classList.contains('logout')) {
+          navMenu.classList.remove('active');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-times');
+        }
+      });
+    });
+
+    document.querySelector('.logout').addEventListener('click', function(e) {
+      if (!confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        e.preventDefault();
+      }
+    });
+    
+    class ApiService {
+    constructor() {
+        this.baseURL = 'http://localhost:5054/api';
+    } }
+
+  </script>
+</body>
+</html>

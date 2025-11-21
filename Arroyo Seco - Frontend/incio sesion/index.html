@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio de Sesión - Arroyo Seco</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="inicio-de-sesion">
+    <!-- Lado izquierdo con imagen -->
+    <div class="left-side">
+      <img class="background-image" src="../img/Mision-Conca_07.jpg" alt="Fondo principal" />
+      <div class="overlay"></div>
+    </div>
+
+    <!-- Lado derecho con formulario -->
+    <div class="right-side">
+      <div class="login-container">
+        <!-- Logo -->
+        <div class="logo-container">
+          <img src="../img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+
+        <h1 class="login-title">Inicio de Sesión</h1>
+        
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-envelope"></i>
+              Correo electrónico
+            </label>
+            <input 
+              type="email" 
+              id="email"
+              class="form-input" 
+              placeholder="correo@ejemplo.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-lock"></i>
+              Contraseña
+            </label>
+            <input 
+              type="password" 
+              id="password"
+              class="form-input" 
+              placeholder="Ingresa tu contraseña"
+              required
+            />
+          </div>
+
+          <div class="forgot-password">
+            <a href="#">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="login-button" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i>
+            Iniciar Sesión
+          </button>
+        </form>
+
+        <div class="register-link">
+          ¿Aún no tienes una cuenta?
+          <br />
+          <a href="../registro/registro.html">Regístrate aquí</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agregar el archivo api.js -->
+  <script src="../js/api.js"></script>
+
+  <script>
+    // Verificar si ya está autenticado
+    if (isAuthenticated()) {
+        redirectByRole();
+    }
+
+    // Manejar el formulario de login
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Obtener valores del formulario
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        // Validación básica
+        if (!email || !password) {
+            alert('Por favor completa todos los campos');
+            return;
+        }
+
+        // Mostrar loading
+        const submitBtn = document.getElementById('loginBtn');
+        const originalHTML = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Iniciando sesión...';
+        submitBtn.disabled = true;
+        
+        try {
+            // Llamar a la API de login
+            const response = await login(email, password);
+            
+            if (response.ok && response.data.success) {
+                // Login exitoso
+                alert('¡Bienvenido! Redirigiendo...');
+                
+                // Redirigir según el rol
+                setTimeout(() => {
+                    redirectByRole();
+                }, 1000);
+            } else {
+                // Login fallido
+                alert('Error: ' + (response.data.message || 'Credenciales inválidas'));
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error al iniciar sesión. Intenta nuevamente.');
+            submitBtn.innerHTML = originalHTML;
+            submitBtn.disabled = false;
+        }
+    });
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>

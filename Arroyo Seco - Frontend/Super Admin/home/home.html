@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administrador - Arroyo Seco</title>
+  <link rel="stylesheet" href="/Arroyo Seco - Frontend/Super Admin/home/home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="super-admin-page">
+    <!-- Background Image -->
+    <div class="background-wrapper">
+      <img class="background-image" src="/img/Mision-Conca_07.jpg" alt="Fondo" />
+      <div class="background-overlay"></div>
+    </div>
+
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/Arroyo Seco - Frontend/img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="/Super Admin/home/home.html" class="nav-link">Inicio</a></li>
+            <li><a href="gastronomia.html" class="nav-link">Gastronomía</a></li>
+            <li><a href="#hoteleria" class="nav-link">Hotelería</a></li>
+            <li><a href="login.html" class="nav-link logout">
+              <i class="fas fa-sign-out-alt"></i>
+              Cerrar sesión
+            </a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Admin Dashboard Section -->
+    <section class="admin-dashboard">
+      <div class="container">
+        <h1 class="dashboard-title">
+          <i class="fas fa-user-shield"></i>
+          Administrador
+        </h1>
+
+        <div class="dashboard-cards">
+          <!-- Card Restaurantes -->
+          <a href="restaurantes-admin.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <h2 class="card-title">Restaurantes</h2>
+            <p class="card-description">Gestiona los restaurantes y sus menús</p>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Card Personal -->
+          <a href="personal-admin.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h2 class="card-title">Personal</h2>
+            <p class="card-description">Administra el equipo de trabajo</p>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Card Reservas -->
+          <a href="reservas-admin.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <h2 class="card-title">Reservas</h2>
+            <p class="card-description">Visualiza y gestiona las reservaciones</p>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Card Reportes -->
+          <a href="reportes-admin.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h2 class="card-title">Reportes</h2>
+            <p class="card-description">Estadísticas y análisis del negocio</p>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Card Configuración -->
+          <a href="configuracion-admin.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+            <h2 class="card-title">Configuración</h2>
+            <p class="card-description">Ajustes generales del sistema</p>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Card Notificaciones -->
+          <a href="notificaciones-admin.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <h2 class="card-title">Notificaciones</h2>
+            <p class="card-description">Centro de mensajes y alertas</p>
+            <div class="card-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Restaurantes</div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">48</div>
+              <div class="stat-label">Empleados</div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">156</div>
+              <div class="stat-label">Reservas Hoy</div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value">$45,230</div>
+              <div class="stat-label">Ingresos del Mes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Toggle menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+
+    // Logout confirmation
+    document.querySelector('.logout').addEventListener('click', function(e) {
+      if (!confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmación de Reserva - Arroyo Seco</title>
+  <link rel="stylesheet" href="confirmacion.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="confirmacion-page">
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="/home/home.html" class="nav-link">Inicio</a></li>
+            <li><a href="#gobierno" class="nav-link">Gobierno</a></li>
+            <li class="dropdown">
+              <a href="#tramites" class="nav-link">
+                Trámites y Servicios
+                <i class="fas fa-chevron-down"></i>
+              </a>
+            </li>
+            <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            <li><a href="#sindicato" class="nav-link">Sindicato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Confirmación Section -->
+    <section class="confirmacion-section">
+      <div class="container">
+        <h1 class="page-title">Tu reservación</h1>
+
+        <div class="confirmacion-card">
+          <div class="card-header">
+            <i class="fas fa-calendar-check"></i>
+            <h2 class="card-title">Detalles de tu reservación</h2>
+          </div>
+
+          <div class="detalles-grid">
+            <!-- Fecha -->
+            <div class="detalle-item">
+              <div class="detalle-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <div class="detalle-content">
+                <h3 class="detalle-label">Fecha</h3>
+                <p class="detalle-value">Viernes 10 de Octubre</p>
+              </div>
+            </div>
+
+            <!-- Hora -->
+            <div class="detalle-item">
+              <div class="detalle-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="detalle-content">
+                <h3 class="detalle-label">Hora</h3>
+                <p class="detalle-value">17:00 PM</p>
+              </div>
+            </div>
+
+            <!-- Lugar -->
+            <div class="detalle-item">
+              <div class="detalle-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="detalle-content">
+                <h3 class="detalle-label">Lugar</h3>
+                <p class="detalle-value">Restaurante Arroyo Seco</p>
+              </div>
+            </div>
+
+            <!-- Personas -->
+            <div class="detalle-item">
+              <div class="detalle-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="detalle-content">
+                <h3 class="detalle-label">Personas</h3>
+                <p class="detalle-value">4 personas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-adicional">
+            <i class="fas fa-info-circle"></i>
+            <p>Por favor llega 10 minutos antes de tu reservación. En caso de cancelación, avísanos con al menos 2 horas de anticipación.</p>
+          </div>
+
+          <div class="actions-buttons">
+            <button class="btn-cancelar" onclick="cancelarReserva()">
+              <i class="fas fa-times"></i>
+              Cancelar
+            </button>
+            <button class="btn-confirmar" onclick="confirmarReserva()">
+              <i class="fas fa-check"></i>
+              Confirmar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Toggle menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+
+    function cancelarReserva() {
+      if (confirm('¿Estás seguro de que deseas cancelar tu reservación?')) {
+        alert('Reservación cancelada. Serás redirigido al inicio.');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function confirmarReserva() {
+      alert('¡Reservación confirmada! Te hemos enviado un correo de confirmación.');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>

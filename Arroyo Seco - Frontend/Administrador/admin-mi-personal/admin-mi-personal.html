@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/Arroyo Seco - Frontend/Administrador/admin-mi-personal/admin-mi-personal.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="/Arroyo Seco - Frontend/img/logo-arroyo-seco.jpg" alt="Logo" class="logo-image">
+            </div>
+            <nav class="navbar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-utensils"></i> Restaurantes</a></li>
+                    <li><a href="#" class="nav-link active"><i class="fas fa-users"></i> Personal</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> Reportes</a></li>
+                    <li><a href="#" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="personal-section">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-users"></i>
+                    Gestión de Personal
+                </h1>
+                <div class="header-actions">
+                    <select class="filter-select" id="restaurantFilter">
+                        <option value="all">Todos los Restaurantes</option>
+                    </select>
+                    <button class="btn-add" id="btnAddEmployee">
+                        <i class="fas fa-plus"></i>
+                        Añadir Empleado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>Total Empleados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon chefs">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>Chefs</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon meseros">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>Meseros</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon otros">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>Otros</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Buscar empleado...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Empleado</th>
+                            <th>Restaurante</th>
+                            <th>Puesto</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody">
+                        <!-- Los datos se cargarán dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">
+                    <i class="fas fa-user-plus"></i>
+                    Añadir Empleado
+                </h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeForm">
+                    <div class="form-group">
+                        <label for="employeeName">
+                            <i class="fas fa-user"></i>
+                            Nombre Completo
+                        </label>
+                        <input type="text" id="employeeName" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employeePosition">
+                                <i class="fas fa-briefcase"></i>
+                                Puesto
+                            </label>
+                            <select id="employeePosition" required>
+                                <option value="">Seleccionar puesto</option>
+                                <option value="Chef">Chef</option>
+                                <option value="Mesero">Mesero</option>
+                                <option value="Cajero">Cajero</option>
+                                <option value="Gerente">Gerente</option>
+                                <option value="Limpieza">Limpieza</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="employeeRestaurant">
+                                <i class="fas fa-store"></i>
+                                Restaurante
+                            </label>
+                            <select id="employeeRestaurant" required>
+                                <option value="">Seleccionar restaurante</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employeePhone">
+                            <i class="fas fa-phone"></i>
+                            Teléfono
+                        </label>
+                        <input type="tel" id="employeePhone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employeeEmail">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input type="email" id="employeeEmail">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btnCancel">Cancelar</button>
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i>
+                            Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Tu código JavaScript aquí
+        let employees = [];
+        let editingId = null;
+        let restaurantes = [];
+
+        // Elements
+        const modal = document.getElementById('employeeModal');
+        const btnAdd = document.getElementById('btnAddEmployee');
+        const closeModal = document.getElementById('closeModal');
+        const btnCancel = document.getElementById('btnCancel');
+        const form = document.getElementById('employeeForm');
+        const searchInput = document.getElementById('searchInput');
+        const restaurantFilter = document.getElementById('restaurantFilter');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // Mobile menu
+        menuToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-times');
+        });
+
+        // Cargar datos iniciales
+        document.addEventListener('DOMContentLoaded', async () => {
+            await cargarRestaurantes();
+            await cargarPersonal();
+            actualizarEstadisticas();
+        });
+
+        // Cargar restaurantes para el filtro
+        async function cargarRestaurantes() {
+            try {
+                restaurantes = await RestauranteService.obtenerTodos();
+                const filterSelect = document.getElementById('employeeRestaurant');
+                const restaurantFilter = document.getElementById('restaurantFilter');
+                
+                // Limpiar opciones existentes
+                filterSelect.innerHTML = '<option value="">Seleccionar restaurante</option>';
+                restaurantFilter.innerHTML = '<option value="all">Todos los Restaurantes</option>';
+                
+                // Agregar restaurantes
+                restaurantes.forEach(restaurante => {
+                    const option = document.createElement('option');
+                    option.value = restaurante.id;
+                    option.textContent = restaurante.nombre;
+                    filterSelect.appendChild(option.cloneNode(true));
+                    restaurantFilter.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error cargando restaurantes:', error);
+            }
+        }
+
+        // Render table
+        async function cargarPersonal() {
+            try {
+                employees = await PersonalService.obtenerTodos();
+                renderTable(employees);
+            } catch (error) {
+                console.error('Error cargando personal:', error);
+            }
+        }
+
+        function renderTable(data = employees) {
+            const tbody = document.getElementById('employeeTableBody');
+            tbody.innerHTML = '';
+
+            data.forEach(emp => {
+                const initials = emp.nombre.charAt(0) + (emp.apellido ? emp.apellido.charAt(0) : '');
+                const positionClass = emp.puesto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const restaurante = restaurantes.find(r => r.id === emp.restauranteId);
+                
+                const row = `
+                    <tr>
+                        <td>
+                            <div class="employee-info">
+                                <div class="employee-avatar">${initials}</div>
+                                <div class="employee-details">
+                                    <h4>${emp.nombre} ${emp.apellido}</h4>
+                                    <span>${emp.email || 'N/A'}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${restaurante ? restaurante.nombre : 'N/A'}</td>
+                        <td><span class="badge ${positionClass}">${emp.puesto}</span></td>
+                        <td>${emp.telefono || 'N/A'}</td>
+                        <td>
+                            <span class="status-badge active">
+                                <i class="fas fa-circle"></i>
+                                Activo
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon btn-edit" onclick="editEmployee(${emp.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon btn-delete" onclick="deleteEmployee(${emp.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = employees.filter(emp => 
+                emp.nombre.toLowerCase().includes(searchTerm) ||
+                emp.apellido.toLowerCase().includes(searchTerm) ||
+                emp.puesto.toLowerCase().includes(searchTerm)
+            );
+            renderTable(filtered);
+        });
+
+        // Filter by restaurant
+        restaurantFilter.addEventListener('change', (e) => {
+            if (e.target.value === 'all') {
+                renderTable(employees);
+            } else {
+                const filtered = employees.filter(emp => emp.restauranteId == e.target.value);
+                renderTable(filtered);
+            }
+        });
+
+        // Modal controls
+        btnAdd.addEventListener('click', () => {
+            editingId = null;
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-plus"></i> Añadir Empleado';
+            form.reset();
+            modal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => modal.classList.remove('active'));
+        btnCancel.addEventListener('click', () => modal.classList.remove('active'));
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        // Form submit
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const employeeData = {
+                nombre: document.getElementById('employeeName').value,
+                apellido: '', // Tu entidad no tiene apellido, ajusta según necesidad
+                puesto: document.getElementById('employeePosition').value,
+                salario: 0, // Agregar campo en el formulario si es necesario
+                restauranteId: parseInt(document.getElementById('employeeRestaurant').value),
+                fechaIngreso: new Date().toISOString()
+            };
+
+            try {
+                if (editingId) {
+                    // Editar empleado existente
+                    await PersonalService.actualizar(editingId, employeeData);
+                    alert('Empleado actualizado exitosamente');
+                } else {
+                    // Agregar nuevo empleado
+                    await PersonalService.crear(employeeData);
+                    alert('Empleado agregado exitosamente');
+                }
+
+                await cargarPersonal();
+                actualizarEstadisticas();
+                modal.classList.remove('active');
+                form.reset();
+                editingId = null;
+            } catch (error) {
+                alert('Error al guardar empleado: ' + error.message);
+            }
+        });
+
+        // Edit employee
+        async function editEmployee(id) {
+            try {
+                const employee = employees.find(emp => emp.id === id);
+                if (!employee) return;
+                
+                editingId = id;
+                document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-edit"></i> Editar Empleado';
+                document.getElementById('employeeName').value = employee.nombre;
+                document.getElementById('employeePosition').value = employee.puesto;
+                document.getElementById('employeeRestaurant').value = employee.restauranteId;
+                
+                modal.classList.add('active');
+            } catch (error) {
+                alert('Error al cargar empleado: ' + error.message);
+            }
+        }
+
+        // Delete employee
+        async function deleteEmployee(id) {
+            if (confirm('¿Estás seguro de eliminar este empleado?')) {
+                try {
+                    await PersonalService.eliminar(id);
+                    await cargarPersonal();
+                    actualizarEstadisticas();
+                    alert('Empleado eliminado exitosamente');
+                } catch (error) {
+                    alert('Error al eliminar empleado: ' + error.message);
+                }
+            }
+        }
+
+        class ApiService {
+    constructor() {
+        this.baseURL = 'http://localhost:5054/api';
+    }}
+        // Update statistics
+        function actualizarEstadisticas() {
+            const total = employees.length;
+            const chefs = employees.filter(emp => emp.puesto === 'Chef').length;
+            const meseros = employees.filter(emp => emp.puesto === 'Mesero').length;
+            const otros = employees.filter(emp => !['Chef', 'Mesero'].includes(emp.puesto)).length;
+
+            document.querySelectorAll('.stat-info h3')[0].textContent = total;
+            document.querySelectorAll('.stat-info h3')[1].textContent = chefs;
+            document.querySelectorAll('.stat-info h3')[2].textContent = meseros;
+            document.querySelectorAll('.stat-info h3')[3].textContent = otros;
+        }
+
+        // Logout
+        document.querySelector('.logout').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('¿Cerrar sesión?')) {
+                AuthService.logout();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Menús - Sistema Restaurante</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/Arroyo Seco - Frontend/Administrador/admin-menus/admin-menus.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="/Arroyo Seco - Frontend/img/logo-arroyo-seco.jpg" alt="Logo Restaurante" class="logo-image">
+            </div>
+            <nav class="navbar">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-users"></i> Personal</a></li>
+                    <li><a href="#" class="nav-link active"><i class="fas fa-utensils"></i> Menús</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-shopping-cart"></i> Pedidos</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> Reportes</a></li>
+                    <li><a href="#" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="menus-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-utensils"></i>
+                    Gestión de Menús
+                </h1>
+                <div class="header-actions">
+                    <select class="filter-select">
+                        <option value="all">Todos los menús</option>
+                        <option value="active">Menús activos</option>
+                        <option value="inactive">Menús inactivos</option>
+                        <option value="del-dia">Menú del día</option>
+                    </select>
+                    <button class="btn-add" id="btnAddMenu">
+                        <i class="fas fa-plus"></i>
+                        Agregar Menú
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>Total de Menús</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon activos">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>18</h3>
+                        <p>Menús Activos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon del-dia">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Menú del Día</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon categorias">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Categorías</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar menús...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Menú</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Menú del Día</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="menu-info">
+                                    <img src="https://via.placeholder.com/60" alt="Lasaña" class="menu-image">
+                                    <div class="menu-details">
+                                        <h4>Lasaña de Carne</h4>
+                                        <p>Deliciosa lasaña con carne molida y queso</p>
+                                        <span class="menu-price">$12.99</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge plato-fuerte">Plato Fuerte</span></td>
+                            <td>$12.99</td>
+                            <td><span class="status-badge activo"><i class="fas fa-circle"></i> Activo</span></td>
+                            <td><span class="menu-del-dia si"><i class="fas fa-star"></i> Sí</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="menu-info">
+                                    <img src="https://via.placeholder.com/60" alt="Ensalada" class="menu-image">
+                                    <div class="menu-details">
+                                        <h4>Ensalada César</h4>
+                                        <p>Ensalada fresca con pollo y aderezo césar</p>
+                                        <span class="menu-price">$8.99</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge ensalada">Ensalada</span></td>
+                            <td>$8.99</td>
+                            <td><span class="status-badge activo"><i class="fas fa-circle"></i> Activo</span></td>
+                            <td><span class="menu-del-dia no"><i class="far fa-star"></i> No</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="menu-info">
+                                    <img src="https://via.placeholder.com/60" alt="Sopa" class="menu-image">
+                                    <div class="menu-details">
+                                        <h4>Sopa de Tomate</h4>
+                                        <p>Sopa cremosa de tomate con albahaca</p>
+                                        <span class="menu-price">$6.50</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge entrada">Entrada</span></td>
+                            <td>$6.50</td>
+                            <td><span class="status-badge inactivo"><i class="fas fa-circle"></i> Inactivo</span></td>
+                            <td><span class="menu-del-dia no"><i class="far fa-star"></i> No</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="menu-info">
+                                    <img src="https://via.placeholder.com/60" alt="Tiramisú" class="menu-image">
+                                    <div class="menu-details">
+                                        <h4>Tiramisú</h4>
+                                        <p>Postre italiano con café y cacao</p>
+                                        <span class="menu-price">$7.25</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge postre">Postre</span></td>
+                            <td>$7.25</td>
+                            <td><span class="status-badge activo"><i class="fas fa-circle"></i> Activo</span></td>
+                            <td><span class="menu-del-dia si"><i class="fas fa-star"></i> Sí</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para agregar/editar menú -->
+    <div class="modal" id="menuModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-utensils"></i>
+                    <span id="modalTitle">Agregar Nuevo Menú</span>
+                </h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="menuForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="menuName"><i class="fas fa-utensils"></i> Nombre del Menú</label>
+                            <input type="text" id="menuName" placeholder="Ej: Lasaña de Carne" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="menuCategory"><i class="fas fa-tag"></i> Categoría</label>
+                            <select id="menuCategory" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="entrada">Entrada</option>
+                                <option value="plato-fuerte">Plato Fuerte</option>
+                                <option value="postre">Postre</option>
+                                <option value="bebida">Bebida</option>
+                                <option value="ensalada">Ensalada</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="menuPrice"><i class="fas fa-dollar-sign"></i> Precio</label>
+                            <input type="number" id="menuPrice" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="menuStatus"><i class="fas fa-check-circle"></i> Estado</label>
+                            <select id="menuStatus" required>
+                                <option value="activo">Activo</option>
+                                <option value="inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="menuDescription"><i class="fas fa-align-left"></i> Descripción</label>
+                        <textarea id="menuDescription" placeholder="Describe el menú..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> Imagen del Menú</label>
+                        <div class="image-upload" id="imageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Haz clic para subir una imagen</p>
+                            <img id="imagePreview" class="image-preview" src="" alt="Vista previa">
+                        </div>
+                        <input type="file" id="menuImage" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="menuDelDia">
+                            <label for="menuDelDia">¿Es Menú del Día?</label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btnCancel">Cancelar</button>
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i>
+                            Guardar Menú
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle del menú móvil
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Funcionalidad del modal
+        const modal = document.getElementById('menuModal');
+        const btnAddMenu = document.getElementById('btnAddMenu');
+        const btnCancel = document.getElementById('btnCancel');
+        const modalClose = document.getElementById('modalClose');
+        const menuForm = document.getElementById('menuForm');
+        const imageUpload = document.getElementById('imageUpload');
+        const menuImage = document.getElementById('menuImage');
+        const imagePreview = document.getElementById('imagePreview');
+
+        // Abrir modal para agregar menú
+        btnAddMenu.addEventListener('click', function() {
+            document.getElementById('modalTitle').textContent = 'Agregar Nuevo Menú';
+            modal.classList.add('active');
+        });
+
+        // Cerrar modal
+        function closeModal() {
+            modal.classList.remove('active');
+            menuForm.reset();
+            imagePreview.style.display = 'none';
+            imageUpload.querySelector('p').style.display = 'block';
+            imageUpload.querySelector('i').style.display = 'block';
+        }
+
+        btnCancel.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Subir imagen
+        imageUpload.addEventListener('click', function() {
+            menuImage.click();
+        });
+
+        menuImage.addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    imageUpload.querySelector('p').style.display = 'none';
+                    imageUpload.querySelector('i').style.display = 'none';
+                }
+                
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // Enviar formulario
+        menuForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Aquí iría la lógica para guardar el menú
+            alert('Menú guardado correctamente');
+            closeModal();
+        });
+
+        // Funcionalidad de editar y eliminar
+        document.querySelectorAll('.btn-edit').forEach(button => {
+            button.addEventListener('click', function() {
+                document.getElementById('modalTitle').textContent = 'Editar Menú';
+                modal.classList.add('active');
+                // Aquí iría la lógica para cargar los datos del menú en el formulario
+            });
+        });
+
+        document.querySelectorAll('.btn-delete').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas eliminar este menú?')) {
+                    // Aquí iría la lógica para eliminar el menú
+                    alert('Menú eliminado correctamente');
+                }
+            });
+        });
+
+        // Funcionalidad de búsqueda
+        document.querySelector('.search-bar input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const menuName = row.querySelector('.menu-details h4').textContent.toLowerCase();
+                const menuDescription = row.querySelector('.menu-details p').textContent.toLowerCase();
+                
+                if (menuName.includes(searchTerm) || menuDescription.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Funcionalidad de filtro
+        document.querySelector('.filter-select').addEventListener('change', function(e) {
+            const filterValue = e.target.value;
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const status = row.querySelector('.status-badge').classList.contains('activo');
+                const menuDelDia = row.querySelector('.menu-del-dia').classList.contains('si');
+                
+                switch(filterValue) {
+                    case 'all':
+                        row.style.display = '';
+                        break;
+                    case 'active':
+                        row.style.display = status ? '' : 'none';
+                        break;
+                    case 'inactive':
+                        row.style.display = !status ? '' : 'none';
+                        break;
+                    case 'del-dia':
+                        row.style.display = menuDelDia ? '' : 'none';
+                        break;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #f1f1f1;
+  box-shadow: 0px 4px 4px 0px rgba(182, 182, 182, 1);
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 60px;
+  width: auto;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1e1e1e;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: #000000;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #e94813;
+}
+
+.nav-link i {
+  font-size: 12px;
+}
+
+/* ========== RESTAURANTE INFO SECTION ========== */
+.restaurante-info {
+  padding: 120px 0 40px;
+  text-align: center;
+}
+
+.restaurante-title {
+  color: #000000;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.btn-reserva {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #e94813;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(233, 72, 19, 0.3);
+}
+
+.btn-reserva:hover {
+  background: #d13d0f;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(233, 72, 19, 0.4);
+}
+
+.btn-reserva i {
+  font-size: 20px;
+}
+
+/* ========== MENÚ SECTION ========== */
+.menu-section {
+  padding: 40px 0 80px;
+}
+
+.menu-title {
+  color: #000000;
+  font-size: 30px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.platillos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.platillo-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.platillo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.platillo-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.platillo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.platillo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.platillo-card:hover .platillo-overlay {
+  opacity: 1;
+}
+
+.platillo-overlay i {
+  color: #ffffff;
+  font-size: 40px;
+}
+
+.platillo-card:hover .platillo-image {
+  transform: scale(1.1);
+}
+
+.platillo-name {
+  color: #000000;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 20px 20px 10px;
+  text-align: center;
+}
+
+.platillo-description {
+  color: #666;
+  font-size: 14px;
+  padding: 0 20px 10px;
+  text-align: center;
+}
+
+.platillo-price {
+  color: #e94813;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 0 20px 20px;
+  text-align: center;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets grandes */
+@media (max-width: 1024px) {
+  .platillos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .restaurante-title {
+    font-size: 42px;
+  }
+
+  .menu-title {
+    font-size: 28px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .logo-image {
+    height: 50px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 90px;
+    right: -100%;
+    width: 250px;
+    height: calc(100vh - 90px);
+    background: #f1f1f1;
+    flex-direction: column;
+    padding: 30px 20px;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    gap: 20px;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .restaurante-info {
+    padding: 110px 0 35px;
+  }
+
+  .restaurante-title {
+    font-size: 36px;
+  }
+
+  .btn-reserva {
+    font-size: 18px;
+    padding: 13px 35px;
+  }
+
+  .menu-title {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .menu-section {
+    padding: 35px 0 60px;
+  }
+
+  .platillos-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .platillo-image-wrapper {
+    height: 200px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .header {
+    padding: 10px 0;
+  }
+
+  .logo-image {
+    height: 45px;
+  }
+
+  .restaurante-info {
+    padding: 100px 0 30px;
+  }
+
+  .restaurante-title {
+    font-size: 32px;
+    margin-bottom: 25px;
+  }
+
+  .btn-reserva {
+    font-size: 17px;
+    padding: 12px 30px;
+  }
+
+  .btn-reserva i {
+    font-size: 18px;
+  }
+
+  .menu-section {
+    padding: 30px 0 50px;
+  }
+
+  .menu-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .platillos-grid {
+    gap: 25px;
+  }
+
+  .platillo-image-wrapper {
+    height: 180px;
+  }
+
+  .platillo-name {
+    font-size: 22px;
+    padding: 18px 15px 8px;
+  }
+
+  .platillo-description {
+    font-size: 13px;
+    padding: 0 15px 8px;
+  }
+
+  .platillo-price {
+    font-size: 20px;
+    padding: 0 15px 15px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+  .restaurante-title {
+    font-size: 28px;
+  }
+
+  .btn-reserva {
+    font-size: 16px;
+    padding: 11px 25px;
+  }
+
+  .menu-title {
+    font-size: 22px;
+  }
+
+  .platillo-image-wrapper {
+    height: 160px;
+  }
+
+  .platillo-name {
+    font-size: 20px;
+  }
+
+  .platillo-price {
+    font-size: 18px;
+  }
+}
+
+/* Landscape móviles */
+@media (max-height: 600px) and (orientation: landscape) {
+  .restaurante-info {
+    padding: 90px 0 25px;
+  }
+
+  .restaurante-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .btn-reserva {
+    font-size: 16px;
+    padding: 10px 25px;
+  }
+
+  .menu-section {
+    padding: 25px 0 40px;
+  }
+
+  .menu-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+}

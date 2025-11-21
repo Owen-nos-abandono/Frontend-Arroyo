@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva - Arroyo Seco</title>
+  <link rel="stylesheet" href="/Arroyo Seco - Frontend/reservacion/reservacion.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="reserva-page">
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/Arroyo Seco - Frontend/img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="/Arroyo Seco - Frontend/home/home.html" class="nav-link">Inicio</a></li>
+            <li><a href="/Arroyo Seco - Frontend/menus/menus.html class="nav-link">Restaurantes</a></li>
+            <li class="dropdown">
+              <a href="#tramites" class="nav-link">
+                Perfil
+                <i class="fas fa-chevron-down"></i>
+              </a>
+            </li>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Reserva Section -->
+    <section class="reserva-section">
+      <div class="container">
+        <div class="reserva-content">
+          <div class="reserva-header">
+            <h1 class="reserva-title">Reserva</h1>
+            <p class="reserva-subtitle">Elige la fecha</p>
+          </div>
+
+          <div class="calendar-wrapper">
+            <button class="calendar-arrow calendar-arrow-left" id="prevMonth">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="calendar-container">
+              <div class="calendar-header">
+                <h2 class="calendar-month" id="currentMonth">Octubre 2025</h2>
+              </div>
+              
+              <div class="calendar-days">
+                <div class="day-name">Dom</div>
+                <div class="day-name">Lun</div>
+                <div class="day-name">Mar</div>
+                <div class="day-name">Mié</div>
+                <div class="day-name">Jue</div>
+                <div class="day-name">Vie</div>
+                <div class="day-name">Sáb</div>
+              </div>
+
+              <div class="calendar-dates" id="calendarDates">
+                <!-- Los días se generarán dinámicamente con JavaScript -->
+              </div>
+
+              <div class="reservation-form" id="reservationForm" style="display: none;">
+                <h3 class="form-title">Completa tu reserva</h3>
+                <div class="form-group">
+                  <label for="name">
+                    <i class="fas fa-user"></i>
+                    Nombre completo
+                  </label>
+                  <input type="text" id="name" placeholder="Tu nombre" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                  </label>
+                  <input type="email" id="email" placeholder="tu@email.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">
+                    <i class="fas fa-phone"></i>
+                    Teléfono
+                  </label>
+                  <input type="tel" id="phone" placeholder="(000) 000-0000" required />
+                </div>
+                <div class="form-group">
+                  <label for="people">
+                    <i class="fas fa-users"></i>
+                    Número de personas
+                  </label>
+                  <select id="people" required>
+                    <option value="">Selecciona</option>
+                    <option value="1">1 persona</option>
+                    <option value="2">2 personas</option>
+                    <option value="3">3 personas</option>
+                    <option value="4">4 personas</option>
+                    <option value="5">5 personas</option>
+                    <option value="6">6+ personas</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="time">
+                    <i class="fas fa-clock"></i>
+                    Hora
+                  </label>
+                  <select id="time" required>
+                    <option value="">Selecciona</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="18:00">6:00 PM</option>
+                    <option value="19:00">7:00 PM</option>
+                    <option value="20:00">8:00 PM</option>
+                    <option value="21:00">9:00 PM</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-confirmar" onclick="confirmarReserva()">
+                  <i class="fas fa-check"></i>
+                  Confirmar Reserva
+                </button>
+              </div>
+            </div>
+
+            <button class="calendar-arrow calendar-arrow-right" id="nextMonth">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script>
+    let currentDate = new Date();
+    let selectedDate = null;
+    let restaurantes = [];
+
+    // Elements
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    // Mobile menu
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    // Close menu when clicking links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+
+    // Calendar functions
+    const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    // Cargar restaurantes al iniciar
+    document.addEventListener('DOMContentLoaded', async () => {
+        await cargarRestaurantes();
+        renderCalendar();
+    });
+
+    async function cargarRestaurantes() {
+        try {
+            restaurantes = await RestauranteService.obtenerTodos();
+            console.log('Restaurantes cargados:', restaurantes);
+        } catch (error) {
+            console.error('Error cargando restaurantes:', error);
+        }
+    }
+
+    function renderCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        
+        document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+        
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        const calendarDates = document.getElementById('calendarDates');
+        calendarDates.innerHTML = '';
+        
+        // Empty days before the first day of the month
+        for (let i = 0; i < firstDay; i++) {
+            const emptyDiv = document.createElement('div');
+            emptyDiv.classList.add('calendar-date', 'empty');
+            calendarDates.appendChild(emptyDiv);
+        }
+        
+        // Days of the month
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateDiv = document.createElement('div');
+            dateDiv.classList.add('calendar-date');
+            dateDiv.textContent = day;
+            
+            const dateToCheck = new Date(year, month, day);
+            if (dateToCheck < today) {
+                dateDiv.classList.add('past');
+            } else {
+                dateDiv.addEventListener('click', () => selectDate(day, month, year, dateDiv));
+            }
+            
+            calendarDates.appendChild(dateDiv);
+        }
+    }
+
+    function selectDate(day, month, year, element) {
+        // Remove previous selection
+        document.querySelectorAll('.calendar-date').forEach(el => {
+            el.classList.remove('selected');
+        });
+        
+        // Add selection
+        element.classList.add('selected');
+        selectedDate = new Date(year, month, day);
+        
+        // Show reservation form
+        document.getElementById('reservationForm').style.display = 'block';
+        
+        console.log('Fecha seleccionada:', selectedDate.toLocaleDateString());
+    }
+
+    // Navigation between months
+    document.getElementById('prevMonth').addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+    });
+
+    // Modify the confirmarReserva function
+    async function confirmarReserva() {
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const people = document.getElementById('people').value;
+        const time = document.getElementById('time').value;
+        
+        if (!name || !email || !phone || !people || !time || !selectedDate) {
+            alert('Por favor completa todos los campos');
+            return;
+        }
+        
+        try {
+            const reservaData = {
+                nombreCliente: name,
+                email: email,
+                telefono: phone,
+                numeroPersonas: parseInt(people),
+                fechaReserva: selectedDate.toISOString().split('T')[0],
+                horaReserva: time,
+                restauranteId: 1, // Por defecto el primer restaurante
+                confirmada: false
+            };
+
+            const nuevaReserva = await ReservaService.crear(reservaData);
+            
+            alert(`✅ Reserva confirmada!\n\nFecha: ${selectedDate.toLocaleDateString()}\nHora: ${time}\nPersonas: ${people}\nNombre: ${name}`);
+            
+            // Redirigir a confirmación
+            window.location.href = 'confirmacion.html?id=' + nuevaReserva.id;
+            
+        } catch (error) {
+            console.error('Error creando reserva:', error);
+            alert('❌ Error al crear la reserva: ' + error.message);
+        }
+    }
+
+    // Initialize calendar
+    renderCalendar();
+  </script>
+</body>
+</html>

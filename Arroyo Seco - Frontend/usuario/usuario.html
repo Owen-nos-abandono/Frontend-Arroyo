@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Reservaciones - Restaurante El Sabor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/Arroyo Seco - Frontend/usuario/usuario.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="#" alt="Logo Restaurante" class="logo-image">
+            </div>
+            <nav class="navbar">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-utensils"></i> Menú</a></li>
+                    <li><a href="#" class="nav-link active"><i class="fas fa-calendar-check"></i> Mis Reservaciones</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-heart"></i> Favoritos</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-user"></i> Mi Perfil</a></li>
+                    <li><a href="#" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="usuario-section">
+        <div class="container">
+            <!-- Header del Usuario -->
+            <div class="usuario-header">
+                <div class="usuario-info">
+                    <div class="usuario-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="usuario-details">
+                        <h1>¡Hola, María González!</h1>
+                        <p>Cliente frecuente desde 2023</p>
+                        <div class="usuario-stats">
+                            <div class="stat">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Visitas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Favoritos</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">4.8</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Nueva Reservación
+                </button>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters-section">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="todas">
+                        Todas las Reservaciones
+                    </button>
+                    <button class="filter-tab" data-filter="proximas">
+                        Próximas
+                    </button>
+                    <button class="filter-tab" data-filter="pasadas">
+                        Pasadas
+                    </button>
+                    <button class="filter-tab" data-filter="canceladas">
+                        Canceladas
+                    </button>
+                </div>
+                <div class="filter-actions">
+                    <select class="filter-select">
+                        <option value="recientes">Más recientes primero</option>
+                        <option value="antiguas">Más antiguas primero</option>
+                        <option value="fecha">Ordenar por fecha</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Lista de Reservaciones -->
+            <div class="reservaciones-list">
+                <!-- Reservación Activa -->
+                <div class="reservacion-card activa">
+                    <div class="reservacion-header">
+                        <div class="reservacion-info">
+                            <h3>Reservación #RES-2024-0158</h3>
+                            <div class="reservacion-status">
+                                <span class="status-badge confirmada">
+                                    <i class="fas fa-check-circle"></i>
+                                    Confirmada
+                                </span>
+                                <span class="reservacion-fecha">Hoy, 15 Nov 2024</span>
+                            </div>
+                        </div>
+                        <div class="reservacion-actions">
+                            <button class="btn-icon btn-modificar">
+                                <i class="fas fa-edit"></i>
+                                Modificar
+                            </button>
+                            <button class="btn-icon btn-cancelar">
+                                <i class="fas fa-times"></i>
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reservacion-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <label>Hora:</label>
+                                    <span>19:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <label>Personas:</label>
+                                    <span>4 personas</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <label>Sucursal:</label>
+                                    <span>Sucursal Centro</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-comments"></i>
+                                <div>
+                                    <label>Notas:</label>
+                                    <span>Celebración de aniversario</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platillos Seleccionados -->
+                    <div class="platillos-section">
+                        <h4 class="platillos-title">
+                            <i class="fas fa-utensils"></i>
+                            Platillos Seleccionados
+                        </h4>
+                        <div class="platillos-grid">
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Lasaña de Carne">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Lasaña de Carne</h5>
+                                    <p>Deliciosa lasaña con carne molida y queso mozzarella</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">2x</span>
+                                        <span class="platillo-precio">$12.99 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $25.98
+                                </div>
+                            </div>
+
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Ensalada César">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Ensalada César</h5>
+                                    <p>Ensalada fresca con pollo y aderezo césar</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">1x</span>
+                                        <span class="platillo-precio">$8.99 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $8.99
+                                </div>
+                            </div>
+
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Tiramisú">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Tiramisú</h5>
+                                    <p>Postre italiano con café y cacao</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">2x</span>
+                                        <span class="platillo-precio">$7.25 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $14.50
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platillos-total">
+                            <div class="total-item">
+                                <span>Subtotal:</span>
+                                <span>$49.47</span>
+                            </div>
+                            <div class="total-item">
+                                <span>Propina (15%):</span>
+                                <span>$7.42</span>
+                            </div>
+                            <div class="total-item total">
+                                <span>Total:</span>
+                                <span>$56.89</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservación Próxima -->
+                <div class="reservacion-card proxima">
+                    <div class="reservacion-header">
+                        <div class="reservacion-info">
+                            <h3>Reservación #RES-2024-0162</h3>
+                            <div class="reservacion-status">
+                                <span class="status-badge pendiente">
+                                    <i class="fas fa-clock"></i>
+                                    Pendiente
+                                </span>
+                                <span class="reservacion-fecha">18 Nov 2024</span>
+                            </div>
+                        </div>
+                        <div class="reservacion-actions">
+                            <button class="btn-icon btn-modificar">
+                                <i class="fas fa-edit"></i>
+                                Modificar
+                            </button>
+                            <button class="btn-icon btn-cancelar">
+                                <i class="fas fa-times"></i>
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reservacion-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <label>Hora:</label>
+                                    <span>20:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <label>Personas:</label>
+                                    <span>2 personas</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <label>Sucursal:</label>
+                                    <span>Sucursal Norte</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-comments"></i>
+                                <div>
+                                    <label>Notas:</label>
+                                    <span>Cena romántica</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platillos Pre-seleccionados -->
+                    <div class="platillos-section">
+                        <h4 class="platillos-title">
+                            <i class="fas fa-utensils"></i>
+                            Platillos Pre-seleccionados
+                        </h4>
+                        <div class="platillos-grid">
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Ribeye">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Ribeye 400g</h5>
+                                    <p>Corte premium con guarniciones</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">1x</span>
+                                        <span class="platillo-precio">$24.99 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $24.99
+                                </div>
+                            </div>
+
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Salmón">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Salmón a la Plancha</h5>
+                                    <p>Salmón fresco con vegetales</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">1x</span>
+                                        <span class="platillo-precio">$18.50 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $18.50
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platillos-nota">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Puedes modificar los platillos al llegar al restaurante</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservación Pasada -->
+                <div class="reservacion-card pasada">
+                    <div class="reservacion-header">
+                        <div class="reservacion-info">
+                            <h3>Reservación #RES-2024-0145</h3>
+                            <div class="reservacion-status">
+                                <span class="status-badge completada">
+                                    <i class="fas fa-check-circle"></i>
+                                    Completada
+                                </span>
+                                <span class="reservacion-fecha">8 Nov 2024</span>
+                            </div>
+                        </div>
+                        <div class="reservacion-actions">
+                            <button class="btn-icon btn-repetir">
+                                <i class="fas fa-redo"></i>
+                                Repetir
+                            </button>
+                            <button class="btn-icon btn-calificar">
+                                <i class="fas fa-star"></i>
+                                Calificar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reservacion-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <label>Hora:</label>
+                                    <span>14:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <label>Personas:</label>
+                                    <span>6 personas</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <label>Sucursal:</label>
+                                    <span>Sucursal Sur</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <div>
+                                    <label>Calificación:</label>
+                                    <span class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        4.5
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platillos Consumidos -->
+                    <div class="platillos-section">
+                        <h4 class="platillos-title">
+                            <i class="fas fa-utensils"></i>
+                            Platillos Consumidos
+                        </h4>
+                        <div class="platillos-grid">
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Pasta Alfredo">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Pasta Alfredo</h5>
+                                    <p>Pasta con salsa cremosa de parmesano</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">3x</span>
+                                        <span class="platillo-precio">$14.99 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $44.97
+                                </div>
+                            </div>
+
+                            <div class="platillo-card">
+                                <div class="platillo-image">
+                                    <img src="https://via.placeholder.com/80" alt="Pizza Margherita">
+                                </div>
+                                <div class="platillo-info">
+                                    <h5>Pizza Margherita</h5>
+                                    <p>Pizza clásica con tomate y mozzarella</p>
+                                    <div class="platillo-details">
+                                        <span class="platillo-cantidad">2x</span>
+                                        <span class="platillo-precio">$16.50 c/u</span>
+                                    </div>
+                                </div>
+                                <div class="platillo-total">
+                                    $33.00
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platillos-total">
+                            <div class="total-item">
+                                <span>Subtotal:</span>
+                                <span>$77.97</span>
+                            </div>
+                            <div class="total-item">
+                                <span>Propina (18%):</span>
+                                <span>$14.03</span>
+                            </div>
+                            <div class="total-item total">
+                                <span>Total Pagado:</span>
+                                <span>$92.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <h3>No tienes reservaciones</h3>
+                <p>¡Haz tu primera reservación y disfruta de nuestra deliciosa comida!</p>
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Hacer Reservación
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Cancelación -->
+    <div class="modal" id="cancelarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-times-circle"></i>
+                    Cancelar Reservación
+                </h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas cancelar la reservación <strong>#RES-2024-0158</strong>?</p>
+                <div class="cancelacion-info">
+                    <div class="info-item">
+                        <label>Fecha:</label>
+                        <span>15 Nov 2024, 19:30 PM</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Personas:</label>
+                        <span>4 personas</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Sucursal:</label>
+                        <span>Sucursal Centro</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="razonCancelacion">Motivo de cancelación (opcional):</label>
+                    <textarea id="razonCancelacion" placeholder="¿Por qué cancelas la reservación?"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="btnCancelCancelacion">Volver</button>
+                    <button type="button" class="btn-confirm-cancel">
+                        <i class="fas fa-times"></i>
+                        Confirmar Cancelación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle del menú móvil
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Filtros de reservaciones
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const reservaciones = document.querySelectorAll('.reservacion-card');
+                
+                reservaciones.forEach(card => {
+                    if (filter === 'todas') {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = card.classList.contains(filter) ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal de cancelación
+        const modal = document.getElementById('cancelarModal');
+        const btnCancelCancelacion = document.getElementById('btnCancelCancelacion');
+        const modalClose = document.getElementById('modalClose');
+
+        document.querySelectorAll('.btn-cancelar').forEach(button => {
+            button.addEventListener('click', function() {
+                modal.classList.add('active');
+            });
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        btnCancelCancelacion.addEventListener('click', closeModal);
+        modalClose.addEventListener('click', closeModal);
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Confirmar cancelación
+        document.querySelector('.btn-confirm-cancel').addEventListener('click', function() {
+            const razon = document.getElementById('razonCancelacion').value;
+            // Aquí iría la lógica para cancelar la reservación
+            alert('Reservación cancelada correctamente');
+            closeModal();
+        });
+
+        // Funcionalidad de botones
+        document.querySelectorAll('.btn-modificar').forEach(button => {
+            button.addEventListener('click', function() {
+                // Aquí iría la lógica para modificar la reservación
+                alert('Redirigiendo a modificación de reservación...');
+            });
+        });
+
+        document.querySelectorAll('.btn-repetir').forEach(button => {
+            button.addEventListener('click', function() {
+                // Aquí iría la lógica para repetir la reservación
+                alert('Creando nueva reservación con los mismos platillos...');
+            });
+        });
+
+        document.querySelectorAll('.btn-calificar').forEach(button => {
+            button.addEventListener('click', function() {
+                // Aquí iría la lógica para calificar
+                alert('Abriendo formulario de calificación...');
+            });
+        });
+
+        // Simular datos del usuario
+        const usuarioData = {
+            nombre: 'María González',
+            miembroDesde: '2023',
+            visitas: 12,
+            favoritos: 8,
+            rating: 4.8,
+            reservaciones: [
+                {
+                    id: 'RES-2024-0158',
+                    fecha: '2024-11-15',
+                    hora: '19:30',
+                    personas: 4,
+                    sucursal: 'Sucursal Centro',
+                    estado: 'confirmada',
+                    notas: 'Celebración de aniversario',
+                    platillos: [
+                        { nombre: 'Lasaña de Carne', cantidad: 2, precio: 12.99 },
+                        { nombre: 'Ensalada César', cantidad: 1, precio: 8.99 },
+                        { nombre: 'Tiramisú', cantidad: 2, precio: 7.25 }
+                    ]
+                }
+                // ... más reservaciones
+            ]
+        };
+
+        // Actualizar UI con datos del usuario
+        function actualizarUI() {
+            document.querySelector('.usuario-details h1').textContent = `¡Hola, ${usuarioData.nombre}!`;
+            document.querySelector('.stat-number:nth-child(1)').textContent = usuarioData.visitas;
+            document.querySelector('.stat-number:nth-child(2)').textContent = usuarioData.favoritos;
+            document.querySelector('.stat-number:nth-child(3)').textContent = usuarioData.rating;
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', actualizarUI);
+    </script>
+</body>
+</html>

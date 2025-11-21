@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Arroyo Seco</title>
+  <link rel="stylesheet" href="menus.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="restaurantes-page">
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Inicio</a></li>
+            <li><a href="#gobierno" class="nav-link">Gobierno</a></li>
+            <li class="dropdown">
+              <a href="#tramites" class="nav-link">
+                Trámites y Servicios
+                <i class="fas fa-chevron-down"></i>
+              </a>
+            </li>
+            <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            <li><a href="#sindicato" class="nav-link">Sindicato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Restaurante Info Section -->
+    <section class="restaurante-info">
+      <div class="container">
+        <h1 class="restaurante-title">Restaurante "Arroyo Seco"</h1>
+        <a href="#reserva" class="btn-reserva">
+          <i class="fas fa-calendar-check"></i>
+          Reserva Aquí
+        </a>
+      </div>
+    </section>
+
+    <!-- Menú Section -->
+    <section class="menu-section">
+      <div class="container">
+        <h2 class="menu-title">Menú</h2>
+
+        <div class="platillos-grid">
+          <!-- Platillo 1 -->
+          <div class="platillo-card">
+            <div class="platillo-image-wrapper">
+              <img src="/img/comida2.jpg" alt="Platillo 1" class="platillo-image" />
+              <div class="platillo-overlay">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+            <h3 class="platillo-name">Platillo 1</h3>
+            <p class="platillo-description">Deliciosa especialidad de la casa</p>
+            <div class="platillo-price">$150.00</div>
+          </div>
+
+          <!-- Platillo 2 -->
+          <div class="platillo-card">
+            <div class="platillo-image-wrapper">
+              <img src="/img/comida2.jpg" alt="Platillo 2" class="platillo-image" />
+              <div class="platillo-overlay">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+            <h3 class="platillo-name">Platillo 2</h3>
+            <p class="platillo-description">Deliciosa especialidad de la casa</p>
+            <div class="platillo-price">$180.00</div>
+          </div>
+
+          <!-- Platillo 3 -->
+          <div class="platillo-card">
+            <div class="platillo-image-wrapper">
+              <img src="/img/comida2.jpg" alt="Platillo 3" class="platillo-image" />
+              <div class="platillo-overlay">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+            <h3 class="platillo-name">Platillo 3</h3>
+            <p class="platillo-description">Deliciosa especialidad de la casa</p>
+            <div class="platillo-price">$165.00</div>
+          </div>
+
+          <!-- Platillo 4 -->
+          <div class="platillo-card">
+            <div class="platillo-image-wrapper">
+              <img src="/img/comida2.jpg" alt="Platillo 4" class="platillo-image" />
+              <div class="platillo-overlay">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+            <h3 class="platillo-name">Platillo 4</h3>
+            <p class="platillo-description">Deliciosa especialidad de la casa</p>
+            <div class="platillo-price">$145.00</div>
+          </div>
+
+          <!-- Platillo 5 -->
+          <div class="platillo-card">
+            <div class="platillo-image-wrapper">
+              <img src="/img/comida2.jpg" alt="Platillo 5" class="platillo-image" />
+              <div class="platillo-overlay">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+            <h3 class="platillo-name">Platillo 5</h3>
+            <p class="platillo-description">Deliciosa especialidad de la casa</p>
+            <div class="platillo-price">$170.00</div>
+          </div>
+
+          <!-- Platillo 6 -->
+          <div class="platillo-card">
+            <div class="platillo-image-wrapper">
+              <img src="/img/comida2.jpg" alt="Platillo 6" class="platillo-image" />
+              <div class="platillo-overlay">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+            <h3 class="platillo-name">Platillo 6</h3>
+            <p class="platillo-description">Deliciosa especialidad de la casa</p>
+            <div class="platillo-price">$155.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Toggle menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>

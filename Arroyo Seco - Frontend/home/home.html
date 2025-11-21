@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arroyo Seco - El tesoro escondido de Querétaro</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="home">
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="#" class="nav-link active">Inicio</a></li>
+            <li><a href="#gobierno" class="nav-link">Gobierno</a></li>
+            <li class="dropdown">
+              <a href="#tramites" class="nav-link">
+                Trámites y Servicios
+                <i class="fas fa-chevron-down"></i>
+              </a>
+            </li>
+            <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            <li><a href="#sindicato" class="nav-link">Sindicato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <img class="hero-image" src="img/arroyo seco.jpg" alt="Arroyo Seco" />
+      <div class="hero-content">
+        <h1 class="hero-title">Bienvenido a Arroyo Seco</h1>
+        <p class="hero-subtitle">El tesoro escondido de Querétaro</p>
+      </div>
+    </section>
+
+    <!-- Gastronomía Section -->
+    <section class="gastronomia-section">
+      <div class="container">
+        <h2 class="section-title">Gastronomía</h2>
+        <p class="section-description">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+          non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tarjetas Section -->
+    <section class="cards-section">
+      <div class="container">
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-image">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <h3 class="card-title">Platillos Típicos</h3>
+            <p class="card-text">Descubre los sabores tradicionales de nuestra región.</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-image">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h3 class="card-title">Lugares Turísticos</h3>
+            <p class="card-text">Explora los rincones más hermosos de Arroyo Seco.</p>
+          </div>
+          
+          <div class="card">
+            <div class="card-image">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h3 class="card-title">Eventos y Festividades</h3>
+            <p class="card-text">Conoce las tradiciones y celebraciones locales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Toggle menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    // Cerrar menú al hacer clic en un enlace
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>

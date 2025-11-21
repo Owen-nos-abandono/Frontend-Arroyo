@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrar Personal - Arroyo Seco</title>
+  <link rel="stylesheet" href="/Super Admin/admin-personal/admin-personal.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="admin-personal-page">
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="super-admin.html" class="nav-link">Inicio</a></li>
+            <li><a href="admin-restaurantes.html" class="nav-link">Restaurantes</a></li>
+            <li><a href="admin-menus.html" class="nav-link">Menús</a></li>
+            <li><a href="login.html" class="nav-link logout">
+              <i class="fas fa-sign-out-alt"></i>
+              Cerrar sesión
+            </a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Personal Management Section -->
+    <section class="personal-management">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="section-title">
+            <i class="fas fa-users"></i>
+            Gestión de Personal
+          </h1>
+          <button class="btn-add" id="btnAddPerson">
+            <i class="fas fa-user-plus"></i>
+            Añadir personal
+          </button>
+        </div>
+
+        <!-- Tabla de personal -->
+        <div class="table-wrapper">
+          <div class="table-container">
+            <table class="personal-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Puesto</th>
+                  <th>Restaurante</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="personalTableBody">
+                <tr>
+                  <td>
+                    <div class="person-name">
+                      <div class="person-avatar">
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div class="person-info">
+                        <div class="name">Juan Carlos Pérez</div>
+                        <div class="email">juan.perez@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="position-badge chef">Chef</span>
+                  </td>
+                  <td>Restaurante Arroyo Seco</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editPerson(1)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deletePerson(1)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="person-name">
+                      <div class="person-avatar">
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div class="person-info">
+                        <div class="name">María González López</div>
+                        <div class="email">maria.gonzalez@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="position-badge mesero">Mesero</span>
+                  </td>
+                  <td>La Cocina de la Abuela</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editPerson(2)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deletePerson(2)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="person-name">
+                      <div class="person-avatar">
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div class="person-info">
+                        <div class="name">Roberto Martínez</div>
+                        <div class="email">roberto.martinez@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="position-badge gerente">Gerente</span>
+                  </td>
+                  <td>El Sabor Queretano</td>
+                  <td>
+                    <span class="status-badge inactive">Inactivo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editPerson(3)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deletePerson(3)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="person-name">
+                      <div class="person-avatar">
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div class="person-info">
+                        <div class="name">Ana Sofía Ramírez</div>
+                        <div class="email">ana.ramirez@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="position-badge cajero">Cajero</span>
+                  </td>
+                  <td>Tradición Mexicana</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editPerson(4)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deletePerson(4)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="person-name">
+                      <div class="person-avatar">
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div class="person-info">
+                        <div class="name">Carlos Eduardo Silva</div>
+                        <div class="email">carlos.silva@example.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="position-badge cocinero">Cocinero</span>
+                  </td>
+                  <td>Delicias del Campo</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editPerson(5)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deletePerson(5)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">48</div>
+              <div class="stat-label">Total Personal</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon active-icon">
+              <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">45</div>
+              <div class="stat-label">Activos</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon inactive-icon">
+              <i class="fas fa-user-times"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Inactivos</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon special-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">8</div>
+              <div class="stat-label">Puestos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal para agregar/editar personal -->
+    <div class="modal" id="personModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Añadir Personal</h2>
+          <button class="modal-close" id="closeModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="personForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="personName">
+                  <i class="fas fa-user"></i>
+                  Nombre completo
+                </label>
+                <input type="text" id="personName" placeholder="Nombre completo" required />
+              </div>
+              <div class="form-group">
+                <label for="personEmail">
+                  <i class="fas fa-envelope"></i>
+                  Correo electrónico
+                </label>
+                <input type="email" id="personEmail" placeholder="correo@ejemplo.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="personPhone">
+                  <i class="fas fa-phone"></i>
+                  Teléfono
+                </label>
+                <input type="tel" id="personPhone" placeholder="(000) 000-0000" required />
+              </div>
+              <div class="form-group">
+                <label for="personPosition">
+                  <i class="fas fa-briefcase"></i>
+                  Puesto
+                </label>
+                <select id="personPosition" required>
+                  <option value="">Selecciona</option>
+                  <option value="gerente">Gerente</option>
+                  <option value="chef">Chef</option>
+                  <option value="cocinero">Cocinero</option>
+                  <option value="mesero">Mesero</option>
+                  <option value="cajero">Cajero</option>
+                  <option value="limpieza">Limpieza</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="personRestaurant">
+                  <i class="fas fa-store"></i>
+                  Restaurante
+                </label>
+                <select id="personRestaurant" required>
+                  <option value="">Selecciona</option>
+                  <option value="1">Restaurante Arroyo Seco</option>
+                  <option value="2">La Cocina de la Abuela</option>
+                  <option value="3">El Sabor Queretano</option>
+                  <option value="4">Tradición Mexicana</option>
+                  <option value="5">Delicias del Campo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="personStatus">
+                  <i class="fas fa-toggle-on"></i>
+                  Estado
+                </label>
+                <select id="personStatus" required>
+                  <option value="active">Activo</option>
+                  <option value="inactive">Inactivo</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="personAddress">
+                <i class="fas fa-map-marker-alt"></i>
+                Dirección
+              </label>
+              <input type="text" id="personAddress" placeholder="Dirección completa" required />
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" id="btnCancelForm">Cancelar</button>
+              <button type="submit" class="btn-save">
+                <i class="fas fa-save"></i>
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+
+    // Modal functionality
+    const modal = document.getElementById('personModal');
+    const btnAdd = document.getElementById('btnAddPerson');
+    const closeModal = document.getElementById('closeModal');
+    const btnCancelForm = document.getElementById('btnCancelForm');
+    const personForm = document.getElementById('personForm');
+
+    btnAdd.addEventListener('click', function() {
+      document.getElementById('modalTitle').textContent = 'Añadir Personal';
+      personForm.reset();
+      modal.classList.add('active');
+    });
+
+    closeModal.addEventListener('click', function() {
+      modal.classList.remove('active');
+    });
+
+    btnCancelForm.addEventListener('click', function() {
+      modal.classList.remove('active');
+    });
+
+    window.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    personForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Personal guardado exitosamente');
+      modal.classList.remove('active');
+      personForm.reset();
+    });
+
+    // Functions
+    function editPerson(id) {
+      document.getElementById('modalTitle').textContent = 'Editar Personal';
+      modal.classList.add('active');
+    }
+
+    function deletePerson(id) {
+      if (confirm('¿Estás seguro de que deseas eliminar esta persona del personal?')) {
+        alert('Personal eliminado exitosamente');
+      }
+    }
+
+    // Logout confirmation
+    document.querySelector('.logout').addEventListener('click', function(e) {
+      if (!confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>

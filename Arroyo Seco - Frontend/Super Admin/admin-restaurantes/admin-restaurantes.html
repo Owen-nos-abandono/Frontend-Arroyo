@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrar Restaurantes - Arroyo Seco</title>
+  <link rel="stylesheet" href="/Arroyo Seco - Frontend/Super Admin/admin-restaurantes/admin-restaurantes.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="admin-restaurantes-page">
+    <!-- Header con navegación -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <img src="/Arroyo Seco - Frontend/img/logo-arroyo-seco.jpg" alt="Logo Arroyo Seco" class="logo-image" />
+        </div>
+        
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="/Arroyo Seco - Frontend/Super Admin/admin-personal/admin-personal.html" class="nav-link">Inicio</a></li>
+            <li><a href="/Arroyo Seco - Frontend/Super Admin/admin-restaurantes/admin-restaurantes.html" class="nav-link active">Restaurantes</a></li>
+            <li><a href="admin-menus.html" class="nav-link">Menús</a></li>
+            <li><a href="login.html" class="nav-link logout">
+              <i class="fas fa-sign-out-alt"></i>
+              Cerrar sesión
+            </a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Restaurantes Management Section -->
+    <section class="restaurantes-management">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="section-title">
+            <i class="fas fa-utensils"></i>
+            Gestión de Restaurantes
+          </h1>
+          <button class="btn-add" id="btnAddRestaurant">
+            <i class="fas fa-plus"></i>
+            Añadir restaurante
+          </button>
+        </div>
+
+        <!-- Tabla de restaurantes -->
+        <div class="table-wrapper">
+          <div class="table-container">
+            <table class="restaurants-table">
+              <thead>
+                <tr>
+                  <th>Nombre del Restaurante</th>
+                  <th>Ubicación</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="restaurantsTableBody">
+                <tr>
+                  <td>
+                    <div class="restaurant-name">
+                      <i class="fas fa-store"></i>
+                      Restaurante Arroyo Seco
+                    </div>
+                  </td>
+                  <td>Centro Histórico</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editRestaurant(1)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deleteRestaurant(1)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="restaurant-name">
+                      <i class="fas fa-store"></i>
+                      La Cocina de la Abuela
+                    </div>
+                  </td>
+                  <td>Zona Norte</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editRestaurant(2)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deleteRestaurant(2)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="restaurant-name">
+                      <i class="fas fa-store"></i>
+                      El Sabor Queretano
+                    </div>
+                  </td>
+                  <td>Plaza Principal</td>
+                  <td>
+                    <span class="status-badge inactive">Inactivo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editRestaurant(3)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deleteRestaurant(3)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="restaurant-name">
+                      <i class="fas fa-store"></i>
+                      Tradición Mexicana
+                    </div>
+                  </td>
+                  <td>Zona Sur</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editRestaurant(4)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deleteRestaurant(4)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="restaurant-name">
+                      <i class="fas fa-store"></i>
+                      Delicias del Campo
+                    </div>
+                  </td>
+                  <td>Zona Este</td>
+                  <td>
+                    <span class="status-badge active">Activo</span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit" onclick="editRestaurant(5)">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn-action btn-delete" onclick="deleteRestaurant(5)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">5</div>
+              <div class="stat-label">Total Restaurantes</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon active-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">4</div>
+              <div class="stat-label">Activos</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon inactive-icon">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">1</div>
+              <div class="stat-label">Inactivos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal para agregar/editar restaurante -->
+    <div class="modal" id="restaurantModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Añadir Restaurante</h2>
+          <button class="modal-close" id="closeModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="restaurantForm">
+            <div class="form-group">
+              <label for="restaurantName">
+                <i class="fas fa-store"></i>
+                Nombre del Restaurante
+              </label>
+              <input type="text" id="restaurantName" placeholder="Ingresa el nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="restaurantLocation">
+                <i class="fas fa-map-marker-alt"></i>
+                Ubicación
+              </label>
+              <input type="text" id="restaurantLocation" placeholder="Ingresa la ubicación" required />
+            </div>
+            <div class="form-group">
+              <label for="restaurantPhone">
+                <i class="fas fa-phone"></i>
+                Teléfono
+              </label>
+              <input type="tel" id="restaurantPhone" placeholder="(000) 000-0000" required />
+            </div>
+            <div class="form-group">
+              <label for="restaurantStatus">
+                <i class="fas fa-toggle-on"></i>
+                Estado
+              </label>
+              <select id="restaurantStatus" required>
+                <option value="active">Activo</option>
+                <option value="inactive">Inactivo</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" id="btnCancelForm">Cancelar</button>
+              <button type="submit" class="btn-save">
+                <i class="fas fa-save"></i>
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+      });
+    });
+
+    // Modal functionality
+    const modal = document.getElementById('restaurantModal');
+    const btnAdd = document.getElementById('btnAddRestaurant');
+    const closeModal = document.getElementById('closeModal');
+    const btnCancelForm = document.getElementById('btnCancelForm');
+    const restaurantForm = document.getElementById('restaurantForm');
+
+    btnAdd.addEventListener('click', function() {
+      document.getElementById('modalTitle').textContent = 'Añadir Restaurante';
+      restaurantForm.reset();
+      modal.classList.add('active');
+    });
+
+    closeModal.addEventListener('click', function() {
+      modal.classList.remove('active');
+    });
+
+    btnCancelForm.addEventListener('click', function() {
+      modal.classList.remove('active');
+    });
+
+    window.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    restaurantForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Restaurante guardado exitosamente');
+      modal.classList.remove('active');
+      restaurantForm.reset();
+    });
+
+    // Functions
+    function editRestaurant(id) {
+      document.getElementById('modalTitle').textContent = 'Editar Restaurante';
+      modal.classList.add('active');
+    }
+
+    function deleteRestaurant(id) {
+      if (confirm('¿Estás seguro de que deseas eliminar este restaurante?')) {
+        alert('Restaurante eliminado exitosamente');
+      }
+    }
+
+    // Logout confirmation
+    document.querySelector('.logout').addEventListener('click', function(e) {
+      if (!confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
+<script src="js/api.js"></script>
